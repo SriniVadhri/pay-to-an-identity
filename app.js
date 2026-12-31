@@ -52,7 +52,7 @@
     request: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7L7 17"/><path d="M17 17H7V7"/></svg>`,
     plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>`,
     qr: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M20 20h.01M14 20h3"/></svg>`,
-    shield: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#006838" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>`,
+    shield: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#035388" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>`,
     check: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
     copy: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
     chevron: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`
@@ -128,7 +128,7 @@
       name: record.name,
       upa: record.upa,
       initials: record.initials,
-      color: record.color || "#006838",
+      color: record.color || "#035388",
       note: note || "UPA Payment",
       amount: -netOut,
       rail: rail.name,
@@ -342,15 +342,15 @@
         <div class="hero-metrics tabular">
           <button class="hero-metric" data-nav="insights">
             <div class="hero-metric-label">Saved vs. Legacy Rails</div>
-            <div class="hero-metric-val">${fmtMoney(totalSaved)} <span style="font-size:11.5px;font-weight:500;color:#a7f3d0;">live</span></div>
+            <div class="hero-metric-val">${fmtMoney(totalSaved)} <span style="font-size:11.5px;font-weight:500;color:#bae6fd;">live</span></div>
           </button>
           <button class="hero-metric" data-nav="insights">
             <div class="hero-metric-label">Instant Finality Rate</div>
-            <div class="hero-metric-val">${instantPct}% <span style="font-size:11.5px;font-weight:500;color:#a7f3d0;">&lt;15s</span></div>
+            <div class="hero-metric-val">${instantPct}% <span style="font-size:11.5px;font-weight:500;color:#bae6fd;">&lt;15s</span></div>
           </button>
           <button class="hero-metric" data-nav="agents">
             <div class="hero-metric-label">Payer Agent Policy</div>
-            <div class="hero-metric-val">${esc(state.policy.defaultGoal)} <span style="font-size:11.5px;font-weight:500;color:#a7f3d0;">· Auto &lt; ${fmtMoney(state.policy.autoApproveUnder)}</span></div>
+            <div class="hero-metric-val">${esc(state.policy.defaultGoal)} <span style="font-size:11.5px;font-weight:500;color:#bae6fd;">· Auto &lt; ${fmtMoney(state.policy.autoApproveUnder)}</span></div>
           </button>
         </div>
       </section>
@@ -578,18 +578,18 @@
             <div class="a2a-visual-head">
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="pulse-dot"></span>
-                <strong style="font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:#a7f3d0;">Live Agent-to-Agent Protocol</strong>
+                <strong style="font-size:13px;letter-spacing:.03em;text-transform:uppercase;color:#7dd3fc;">Live Agent-to-Agent Protocol</strong>
               </div>
-              <span class="mono" style="font-size:11.5px;color:#d1fae5;background:rgba(255,255,255,0.1);padding:3px 9px;border-radius:999px;">Negotiated in 142ms · Selected ${esc(sel.name)}</span>
+              <span class="mono" style="font-size:11.5px;color:#e0f2fe;background:rgba(255,255,255,0.12);padding:3px 9px;border-radius:999px;">Negotiated in 142ms · Selected ${esc(sel.name)}</span>
             </div>
             <div class="a2a-nodes">
               <div class="a2a-node">
-                <div class="a2a-node-tag" style="color:#34d399;">Payer Agent</div>
+                <div class="a2a-node-tag" style="color:#38bdf8;">Payer Agent</div>
                 <div class="a2a-node-title">${esc(state.user.upa)}</div>
                 <div class="a2a-node-sub">${esc(goal)} · ${fmtMoney(amount)}</div>
               </div>
               <div class="a2a-link"></div>
-              <div class="a2a-node" style="border-color:rgba(52,211,153,0.45);background:rgba(16,185,129,0.14);">
+              <div class="a2a-node" style="border-color:rgba(56,189,248,0.48);background:rgba(14,165,233,0.16);">
                 <div class="a2a-node-tag" style="color:#fbbf24;">Routing Agent</div>
                 <div class="a2a-node-title">${esc(sel.name)} (${sel.score}/100)</div>
                 <div class="a2a-node-sub">${fmtMoney(sel.totalCost)} cost · ${esc(sel.speed)}</div>
@@ -1457,7 +1457,7 @@
             name: "Chase Premier Checking",
             upa: "alex@upay.id",
             initials: "CH",
-            color: "#006838",
+            color: "#035388",
             note: "Balance Top Up",
             amount: val,
             rail: "FedNow",
@@ -1521,12 +1521,12 @@
       `
         <div style="text-align:center;padding:8px 0 4px;">
           <div style="display:inline-grid;place-items:center;padding:18px;border:1px solid var(--border);border-radius:16px;background:#fff;margin-bottom:14px;">
-            <svg width="168" height="168" viewBox="0 0 21 21" fill="#003e21">
+            <svg width="168" height="168" viewBox="0 0 21 21" fill="#012a4a">
               <rect x="0" y="0" width="7" height="7" rx="1.2"/><rect x="1.5" y="1.5" width="4" height="4" fill="#fff"/><rect x="2.5" y="2.5" width="2" height="2"/>
               <rect x="14" y="0" width="7" height="7" rx="1.2"/><rect x="15.5" y="1.5" width="4" height="4" fill="#fff"/><rect x="16.5" y="2.5" width="2" height="2"/>
               <rect x="0" y="14" width="7" height="7" rx="1.2"/><rect x="1.5" y="15.5" width="4" height="4" fill="#fff"/><rect x="2.5" y="16.5" width="2" height="2"/>
               <rect x="9" y="1" width="2" height="2"/><rect x="11" y="3" width="2" height="2"/><rect x="9" y="6" width="3" height="2"/>
-              <rect x="1" y="9" width="2" height="3"/><rect x="5" y="9" width="3" height="2"/><rect x="9" y="9" width="3" height="3" fill="#006838"/>
+              <rect x="1" y="9" width="2" height="3"/><rect x="5" y="9" width="3" height="2"/><rect x="9" y="9" width="3" height="3" fill="#035388"/>
               <rect x="14" y="9" width="2" height="3"/><rect x="18" y="9" width="3" height="2"/><rect x="9" y="14" width="2" height="3"/>
               <rect x="13" y="13" width="3" height="2"/><rect x="17" y="15" width="4" height="2"/><rect x="12" y="17" width="3" height="4"/>
               <rect x="17" y="19" width="4" height="2"/>
@@ -1642,7 +1642,7 @@
       `Connect ${c.name}`,
       `
         <p style="margin:0 0 10px;font-size:13.5px;"><strong>Pay to an Identity</strong> is asking for scoped read-only access to discover open invoices and sync payment receipts with <strong>${esc(c.name)}</strong>.</p>
-        <div style="background:var(--surface-tint);border:1px solid #cce3d5;border-radius:10px;padding:12px;font-size:12.5px;color:var(--brand-deep);margin-bottom:16px;">
+        <div style="background:var(--surface-tint);border:1px solid #c2ddf2;border-radius:10px;padding:12px;font-size:12.5px;color:var(--brand-deep);margin-bottom:16px;">
           We never see your password. Payments always follow your Payer Agent policy and auto-approve guardrails.
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
@@ -1914,7 +1914,7 @@
           name,
           shortName: name.split(" ")[0],
           initials,
-          color: "#006838",
+          color: "#035388",
           kind: country !== "US" ? "Cross-border" : "Business",
           tag: `${country} · ${instruments.length} options`,
           country,
@@ -2072,7 +2072,7 @@
             )
             .join("")}
         </div>
-        <div style="background:var(--surface-tint);border:1px solid #cce3d5;border-radius:10px;padding:11px 13px;font-size:12px;color:var(--brand-deep);">
+        <div style="background:var(--surface-tint);border:1px solid #c2ddf2;border-radius:10px;padding:11px 13px;font-size:12px;color:var(--brand-deep);">
           Includes Open Graph social preview card (<code>og-preview.png</code>), favicon, and cached 1080p intro film streaming via <code>vercel.json</code>.
         </div>
       `,

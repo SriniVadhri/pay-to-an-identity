@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay to an Identity — UPA · Agent-to-Agent Payments</title>
+  <meta name="description" content="One handle, all ways to pay. Pay to a Universal Payment Address — payer, payee, and routing agents negotiate the optimal rail across bank, card, wallet, and stablecoin in real time." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pay to an Identity — UPA · Agent-to-Agent Payments" />
+  <meta property="og:description" content="One handle, all ways to pay. Interactive prototype showcasing Universal Payment Addresses and live agent-to-agent rail negotiation." />
+  <meta property="og:url" content="https://srinivadhri.github.io/pay-to-an-identity/" />
+  <meta property="og:image" content="https://srinivadhri.github.io/pay-to-an-identity/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pay to an Identity — UPA · Agent-to-Agent Payments" />
+  <meta name="twitter:description" content="One handle, all ways to pay. Watch agents negotiate the best rail across FedNow, ACH, card, wallet, and USDC in real time." />
+  <meta name="twitter:image" content="https://srinivadhri.github.io/pay-to-an-identity/og-preview.png" />
+  <meta name="theme-color" content="#006838" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top">
+        <button class="brand-lockup" data-nav="dashboard" title="Go to Dashboard">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Pay to an Identity</span>
+            <span class="brand-sub">UPA · Agent-to-Agent</span>
+          </div>
+        </button>
+
+        <nav class="nav-groups" id="sidebar-nav">
+          <!-- Rendered by app.js -->
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <button class="intro-video-card" id="sidebar-intro-video" type="button" title="Watch Pay to an Identity introduction video">
+          <div class="intro-video-thumb">
+            <video id="sidebar-preview-vid" src="pay-to-an-identity-promo.mp4" poster="intro-thumb.png" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+            <div class="intro-video-overlay">
+              <span class="intro-play-btn" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 5 20 12 7 19 7 5"/></svg>
+              </span>
+            </div>
+            <span class="intro-duration">1:02</span>
+          </div>
+          <div class="intro-video-meta">
+            <div class="promo-eyebrow">Introduction Film</div>
+            <div class="promo-title">How Pay to an Identity works</div>
+          </div>
+        </button>
+
+        <button class="agent-widget" id="sidebar-agent-widget" data-nav="agents" title="Configure Payer Agent">
+          <!-- Rendered by app.js -->
+        </button>
+
+        <div class="sidebar-footer">
+          <span>Concept: Srini Vadhri · UPA</span>
+          <span>Simulated rails · Demo</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="topbar-titles">
+            <h1 id="page-title" class="page-title">Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Welcome back. Pay anyone via Venmo, Zelle, bank, card or stablecoin.</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="cmd-trigger-btn" class="cmd-trigger hide-md" type="button" title="Quick search or pay (⌘K)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span>Quick pay or jump…</span>
+            <kbd>⌘K</kbd>
+          </button>
+
+          <div class="mode-switch" role="tablist" aria-label="Workspace mode">
+            <button id="mode-dashboard" class="mode-btn active" data-nav="dashboard" role="tab" aria-selected="true">Dashboard</button>
+            <button id="mode-assistant" class="mode-btn" data-nav="assistant" role="tab" aria-selected="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.5l-5.1 3.7L16.8 20 12 16.4 7.2 20l1.9-5.8L4 10.5l6.1-1.7z"/></svg>
+              Assistant
+            </button>
+          </div>
+
+          <button id="share-demo-btn" class="btn btn-soft btn-sm hide-sm" type="button" title="Share this interactive UPA demo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Share
+          </button>
+
+          <button class="avatar-chip" data-nav="profile" title="Alex Morgan · alex@upay.id">
+            <span class="avatar-dot">AM</span>
+            <span class="avatar-label hide-lg">alex@upay.id</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- Active view rendered by app.js -->
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <!-- Rendered by app.js -->
+    </nav>
+  </div>
+
+  <!-- Reusable Modal Root -->
+  <div id="modal-root" class="modal-root" hidden></div>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

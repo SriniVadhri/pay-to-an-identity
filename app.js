@@ -297,7 +297,7 @@
       <section class="tour-strip">
         <div class="tour-strip-left">
           <span class="badge badge-brand">Interactive UPA Demo</span>
-          <span>New here? Watch the <strong>1-minute intro</strong> or test a live agent-to-agent payment negotiation.</span>
+          <span>New here? Watch the <strong>executive briefing</strong> or test a live agent-to-agent payment negotiation.</span>
         </div>
         <div class="tour-strip-actions">
           <button class="btn btn-soft btn-sm" id="tour-watch-btn">▶ Watch Intro</button>
@@ -334,7 +334,7 @@
               <span style="width:15px;height:15px;display:inline-flex;">${ICONS.pay}</span>
               Pay to an ID
             </button>
-            <button class="hero-cta-ghost" id="hero-intro-btn">▶ Intro (1:02)</button>
+            <button class="hero-cta-ghost" id="hero-intro-btn">▶ Intro (1:49)</button>
             <button class="hero-cta-ghost" id="hero-topup-btn">+ Top Up</button>
           </div>
         </div>
@@ -1574,12 +1574,12 @@
 
   function showIntroVideoModal() {
     const chapters = [
-      { label: "The Problem", time: 0, display: "0:00" },
-      { label: "Dashboard & UPA", time: 9.0, display: "0:09" },
-      { label: "Agent Negotiation", time: 18.5, display: "0:18" },
-      { label: "Global Rate Card", time: 29.1, display: "0:29" },
-      { label: "Policy Guardrails", time: 38.1, display: "0:38" },
-      { label: "Routing Insights", time: 46.9, display: "0:47" }
+      { label: "01 · Liquidity Problem", time: 0, display: "0:00" },
+      { label: "02 · UPA Architecture", time: 16.9, display: "0:17" },
+      { label: "03 · Agent Negotiation", time: 31.8, display: "0:32" },
+      { label: "04 · Corridor Economics", time: 51.7, display: "0:52" },
+      { label: "05 · Governance", time: 69.5, display: "1:09" },
+      { label: "06 · Telemetry", time: 86.8, display: "1:27" }
     ];
     openModal(
       "Pay to an Identity — Introduction",
@@ -1996,7 +1996,7 @@
         const inp = root.querySelector("#cmd-input");
         const list = root.querySelector("#cmd-list");
         const actions = [
-          { title: "Watch Introduction Film (1:02)", sub: "Product overview with audio & chapters", badge: "Video", run: () => { closeModal(); showIntroVideoModal(); } },
+          { title: "Watch Executive Briefing (1:49)", sub: "McKinsey-style pitch with neural narration & chapters", badge: "Video", run: () => { closeModal(); showIntroVideoModal(); } },
           { title: "Run Live Demo: Pay Bob $1,200", sub: "FedNow · Unlocks 1.5% early-pay discount", badge: "Demo", run: () => { closeModal(); navigate("pay", { prefillUPA: "bob@supplier.com", prefillAmount: 1200, prefillNote: "Q4 supply invoice #418", autoResolve: true }); } },
           { title: "Run Cross-Border Demo: Priya $1,500 (India)", sub: "Compare USDC Base, Skydo INR & SWIFT", badge: "Cross-border", run: () => { closeModal(); navigate("pay", { prefillUPA: "priya@designstudio.in", prefillAmount: 1500, prefillNote: "Design milestone", autoResolve: true }); } },
           ...Object.entries(VIEW_META).map(([k, v]) => ({
